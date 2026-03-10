@@ -21,4 +21,6 @@ public class OfferRideRequest {
     public boolean musicAllowed;
     public boolean smokingAllowed;
     public LuggageType luggageType;
+    public boolean womenOnly;     // ✅ NEW
+
 }

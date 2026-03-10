@@ -8,6 +8,10 @@ import org.springframework.stereotype.Service;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.tanvi.backend.model.User;
+import com.tanvi.backend.security.Role;
+
+
 @Service
 public class UserProfileService {
 
@@ -89,5 +93,12 @@ public class UserProfileService {
         String drivingLicenseUrl;
 
         VerificationStatus verificationStatus;
+    }
+
+    public User getUserByEmail(String email) {
+        User user = new User();
+        user.setEmail(email);
+        user.setRole(Role.USER);
+        return user;
     }
 }

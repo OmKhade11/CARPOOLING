@@ -26,23 +26,31 @@ public class RatingService {
             String userEmail,
             RateRideRequest request
     ) {
+        boolean alreadyRated = ratings.stream().anyMatch(r ->
+                r.getRideId().equals(rideId) &&
+                        r.getRatedByEmail().equals(userEmail)
+        );
+
+        if (alreadyRated) {
+            throw new RuntimeException("You have already rated this ride");
+        }
+
         if (request.rating < 1 || request.rating > 5) {
             throw new RuntimeException("Rating must be between 1 and 5");
         }
 
         Ride ride = rideService.getRideById(rideId);
 
-        RideRating rating = new RideRating(
+        ratings.add(new RideRating(
                 ratingIdCounter++,
                 rideId,
                 ride.getOfferedByEmail(),
                 userEmail,
                 request.rating,
                 request.comment
-        );
-
-        ratings.add(rating);
+        ));
     }
+
 
     // Average rating for driver
     public double getDriverAverageRating(String driverEmail) {

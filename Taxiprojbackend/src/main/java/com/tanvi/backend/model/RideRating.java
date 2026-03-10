@@ -39,4 +39,14 @@ public class RideRating {
     public String getDriverEmail() {
         return driverEmail;
     }
+
+    public Long getRideId() {
+        return rideId;
+    }
+
+    public String getRatedByEmail() {
+        return ratedByEmail;
+    }
+
 }
+
